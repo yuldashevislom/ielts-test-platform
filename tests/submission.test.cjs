@@ -30,7 +30,7 @@ test('New test versions reject previous submissions', () => {
    }
 });
 test('Text normalization and server-owned scores', () => {
-   const result = prepareSubmission({ ...data('listening', { q2: '  10   OCTOBER ' }), score: 40 }).result;
+   const result = prepareSubmission({ ...data('listening', { q2: '  DAY   OFF ' }), score: 40 }).result;
    assert.equal(result.score, 1);
 });
 test('Invalid requests are rejected before Telegram access', async () => {
@@ -46,7 +46,7 @@ test('Success requires Telegram ok=true, even with HTTP 200', async () => {
    global.fetch = async () => ({ ok: true, json: async () => ({ ok: false, description: 'denied' }) });
    assert.equal((await handler(request(data('reading')))).statusCode, 502);
    global.fetch = async () => ({ ok: true, json: async () => ({ ok: true, result: { message_id: 42 } }) });
-   const response = await handler(request(data('listening', { q1: '219 442 9785' })));
+   const response = await handler(request(data('listening', { q1: 'waiters' })));
    assert.equal(response.statusCode, 200);
    assert.equal(JSON.parse(response.body).result.score, 1);
 });
